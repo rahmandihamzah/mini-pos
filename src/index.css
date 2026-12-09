@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode (.dark on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Runtime CSS variables ───────────────────────────────────────────────── */
+:root {
+  /* Light mode (default for bright retail shop readability) */
+  --bg:       #F4F7F5;
+  --surface:  #FFFFFF;
+  --surface2: #ECF3EF;
+  --surface3: #E2ECE6;
+  --border:   #DCE6E0;
+  --border2:  #C4D5CB;
+
+  --text-primary:   #0F172A;
+  --text-secondary: #1E293B;
+  --text-muted:     #475569;
+  --text-subtle:    #64748B;
+
+  --hover-bg:   rgba(0, 0, 0, 0.04);
+  --hover-bg2:  rgba(0, 0, 0, 0.07);
+  --hover-bg3:  rgba(0, 0, 0, 0.02);
+  --glass-bg:   rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(15, 23, 42, 0.08);
+}
+
+html.dark {
+  --bg:       #0B100E;
+  --surface:  #111916;
+  --surface2: #17231E;
+  --surface3: #1E2D27;
+  --border:   #24362F;
+  --border2:  #30473E;
+
+  --text-primary:   #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted:     #94A3B8;
+  --text-subtle:    #64748B;
+
+  --hover-bg:   rgba(255, 255, 255, 0.05);
+  --hover-bg2:  rgba(255, 255, 255, 0.08);
+  --hover-bg3:  rgba(255, 255, 255, 0.02);
+  --glass-bg:   rgba(17, 25, 22, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-orbit-bg:       var(--bg);
+  --color-orbit-surface:  var(--surface);
+  --color-orbit-surface2: var(--surface2);
+  --color-orbit-surface3: var(--surface3);
+  --color-orbit-border:   var(--border);
+  --color-orbit-border2:  var(--border2);
+}
+
+@theme {
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Primary — Agricultural Emerald */
+  --color-orbit-primary:       #059669;
+  --color-orbit-primary-light: #10B981;
+  --color-orbit-primary-glow:  rgba(5, 150, 105, 0.25);
+
+  /* Accent — Teal */
+  --color-orbit-accent:       #0D9488;
+  --color-orbit-accent-light: #14B8A6;
+  --color-orbit-accent-glow:  rgba(13, 148, 136, 0.2);
+
+  /* Semantic */
+  --color-orbit-success: #10B981;
+  --color-orbit-warning: #D97706;
+  --color-orbit-danger:  #DC2626;
+  --color-orbit-info:    #2563EB;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe area padding for iOS bottom bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars on horizontal category chips */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── 58mm Thermal Receipt Print Styles ───────────────────────────────────── */
+@media print {
+  @page {
+    size: 58mm auto;
+    margin: 0;
+  }
+
+  html, body {
+    width: 58mm !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide everything in the app except the receipt print area */
+  body * {
+    visibility: hidden !important;
+  }
+
+  #receipt-print-area,
+  #receipt-print-area * {
+    visibility: visible !important;
+  }
+
+  #receipt-print-area {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 58mm !important;
+    max-width: 58mm !important;
+    margin: 0 !important;
+    padding: 2mm 2.5mm 6mm 2.5mm !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-family: 'Courier New', Courier, monospace !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+}
